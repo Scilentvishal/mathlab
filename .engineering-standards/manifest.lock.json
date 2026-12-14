@@ -1,0 +1,105 @@
+{
+  "packageVersion": "0.1.0",
+  "installedEntries": [
+    {
+      "id": "core",
+      "version": "1.0.0"
+    },
+    {
+      "id": "frontend",
+      "version": "1.0.0"
+    },
+    {
+      "id": "testing",
+      "version": "1.0.0"
+    },
+    {
+      "id": "profile:typescript",
+      "version": "1.0.0"
+    },
+    {
+      "id": "profile:react",
+      "version": "1.0.0"
+    }
+  ],
+  "files": [
+    {
+      "id": "core-engineering",
+      "source": "core/ENGINEERING.md",
+      "target": "core/ENGINEERING.md",
+      "baseHash": "6d506f609f009f76b1d4ac813c5452d896596cfc350e20317ddc92587158e747",
+      "installedAt": "2026-12-14T18:55:38.595Z"
+    },
+    {
+      "id": "frontend-main",
+      "source": "frontend/FRONTEND.md",
+      "target": "frontend/FRONTEND.md",
+      "baseHash": "13fa397c9813a22ec4fc914351b76685356ea5a380612eaba3c5c397b3574d66",
+      "installedAt": "2026-12-14T18:55:38.599Z"
+    },
+    {
+      "id": "frontend-components",
+      "source": "frontend/COMPONENTS.md",
+      "target": "frontend/COMPONENTS.md",
+      "baseHash": "c139b6ee75549e7b1235ae7744e1b03d050d653579751094828b1d6b6dcd79c8",
+      "installedAt": "2026-12-14T18:55:38.603Z"
+    },
+    {
+      "id": "frontend-hooks",
+      "source": "frontend/HOOKS.md",
+      "target": "frontend/HOOKS.md",
+      "baseHash": "cd7d2fb41ae7ae80e9430c79be664dd8be2b7ec6997fd69d49bb02e36870e11e",
+      "installedAt": "2026-12-14T18:55:38.607Z"
+    },
+    {
+      "id": "frontend-api",
+      "source": "frontend/API_INTEGRATION.md",
+      "target": "frontend/API_INTEGRATION.md",
+      "baseHash": "e31cf0316a1fda32c33b4dccac876b2881a9bb2a7c327dc9d34d055419e2784a",
+      "installedAt": "2026-12-14T18:55:38.610Z"
+    },
+    {
+      "id": "frontend-state",
+      "source": "frontend/STATE_MANAGEMENT.md",
+      "target": "frontend/STATE_MANAGEMENT.md",
+      "baseHash": "a5b3d25435d20a8bf7a97a11725fef509812905bc0be8a9f7c997a7288d6ae7a",
+      "installedAt": "2026-12-14T18:55:38.613Z"
+    },
+    {
+      "id": "frontend-testing",
+      "source": "frontend/TESTING.md",
+      "target": "frontend/TESTING.md",
+      "baseHash": "233d94ca414b677d44e6a750a3b03c25027ee37f329305be0a7e872b620ed5c2",
+      "installedAt": "2026-12-14T18:55:38.616Z"
+    },
+    {
+      "id": "testing-main",
+      "source": "testing/TESTING.md",
+      "target": "testing/TESTING.md",
+      "baseHash": "f794213a3f74c76f4376ba60e7fe6c05aa853728107b99dbacb9a892cb0c524a",
+      "installedAt": "2026-12-14T18:55:38.621Z"
+    },
+    {
+      "id": "testing-regression",
+      "source": "testing/STRATEGIES_AND_REGRESSION.md",
+      "target": "testing/STRATEGIES_AND_REGRESSION.md",
+      "baseHash": "0674e04ef93e0c47fd2657562e6c99c9120cbd6273e5b588226c82df3268c089",
+      "installedAt": "2026-12-14T18:55:38.624Z"
+    },
+    {
+      "id": "profile-typescript",
+      "source": "profiles/typescript/TYPESCRIPT.md",
+      "target": "profiles/TYPESCRIPT.md",
+      "baseHash": "42a30bc735e63217cdaeeca71a205bb197495f3513149991fb19946138e841fa",
+      "installedAt": "2026-12-14T18:55:38.628Z"
+    },
+    {
+      "id": "profile-react",
+      "source": "profiles/react/REACT.md",
+      "target": "profiles/REACT.md",
+      "baseHash": "9aca22c1be894307dbba6c17aed19b1315d2e99355e695277053f1c350a64fcc",
+      "installedAt": "2026-12-14T18:55:38.631Z"
+    }
+  ],
+  "generatedAt": "2026-12-14T18:55:38.632Z"
+}

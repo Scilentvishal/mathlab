@@ -1,0 +1,104 @@
+name: Windows Desktop Release (Tauri 2)
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Setup Rust stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo dependencies
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: './src-tauri -> target'
+
+      - name: Install npm dependencies
+        run: npm ci
+
+      - name: Run typecheck, tests and engineering standards check
+        run: |
+          npm run typecheck
+          npm test
+          npm run standards:check
+
+      - name: Configure code signing (optional, when certificate secret is present)
+        shell: pwsh
+        if: ${{ secrets.WINDOWS_CERT_BASE64 != '' }}
+        env:
+          WINDOWS_CERT_BASE64: ${{ secrets.WINDOWS_CERT_BASE64 }}
+          WINDOWS_CERT_PASSWORD: ${{ secrets.WINDOWS_CERT_PASSWORD }}
+        run: |
+          $pfxPath = "$env:RUNNER_TEMP\mathlab-signing.pfx"
+          [IO.File]::WriteAllBytes($pfxPath, [Convert]::FromBase64String($env:WINDOWS_CERT_BASE64))
+          $cert = Import-PfxCertificate -FilePath $pfxPath -CertStoreLocation Cert:\CurrentUser\My -Password (ConvertTo-SecureString $env:WINDOWS_CERT_PASSWORD -AsPlainText -Force)
+          $thumb = $cert.Thumbprint
+          $conf = Get-Content src-tauri/tauri.conf.json -Raw | ConvertFrom-Json
+          $conf.bundle.windows.certificateThumbprint = $thumb
+          $conf | ConvertTo-Json -Depth 12 | Set-Content src-tauri/tauri.conf.json -Encoding utf8
+          Write-Host "Configured Authenticode signing with thumbprint $thumb"
+
+      - name: Build lightweight NSIS EXE and MSI installers
+        run: npm run tauri:build
+
+      - name: Preserve lightweight installer before offline build
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force release-artifacts | Out-Null
+          Get-ChildItem "src-tauri\target\release\bundle\nsis\*.exe" | ForEach-Object {
+            Copy-Item $_.FullName "release-artifacts\$($_.BaseName)-lightweight.exe"
+          }
+          Get-ChildItem "src-tauri\target\release\bundle\msi\*.msi" | ForEach-Object {
+            Copy-Item $_.FullName "release-artifacts\$($_.Name)"
+          }
+
+      - name: Build offline NSIS EXE installer (bundles WebView2 offline installer)
+        run: npm run tauri:build:offline
+
+      - name: Collect offline single-file installer
+        shell: pwsh
+        run: |
+          Get-ChildItem "src-tauri\target\release\bundle\nsis\*.exe" | ForEach-Object {
+            Copy-Item $_.FullName "release-artifacts\$($_.BaseName)-offline.exe"
+          }
+
+      - name: Smoke-test silent NSIS installation and uninstallation
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem "release-artifacts\*-offline.exe" | Select-Object -First 1
+          if (-not $exe) { throw "Offline NSIS installer not found" }
+          Write-Host "Testing silent install of $($exe.FullName)"
+          Start-Process -FilePath $exe.FullName -ArgumentList "/S" -Wait
+          $installed = Join-Path $env:LOCALAPPDATA "MathLab\mathlab.exe"
+          if (-not (Test-Path $installed)) {
+            $installed = Get-ChildItem -Path $env:LOCALAPPDATA -Filter "mathlab.exe" -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName
+          }
+          if (-not $installed) { throw "Installed mathlab.exe not found under LOCALAPPDATA" }
+          Write-Host "Verified installed binary at $installed"
+          $uninstall = Join-Path (Split-Path $installed) "uninstall.exe"
+          if (Test-Path $uninstall) {
+            Start-Process -FilePath $uninstall -ArgumentList "/S" -Wait
+            Write-Host "Completed silent uninstall"
+          }
+
+      - name: Upload Windows installer artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: mathlab-windows-installers
+          path: release-artifacts/*

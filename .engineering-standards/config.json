@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "mode": "standard",
+  "categories": [
+    "core",
+    "frontend",
+    "testing"
+  ],
+  "profiles": [
+    "profile:typescript",
+    "profile:react"
+  ],
+  "adapters": [
+    "generic"
+  ],
+  "updatePreferences": {
+    "autoBackup": true,
+    "strategy": "three-way"
+  },
+  "customSettings": {}
+}
