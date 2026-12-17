@@ -4,5 +4,4 @@ src-tauri/target
 src-tauri/gen
 *.log
 
-config.bat
 node_modules
